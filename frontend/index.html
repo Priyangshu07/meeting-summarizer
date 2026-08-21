@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Meeting Summarizer — Turn meeting recordings into clear, actionable intelligence using AI." />
+  <title>Meeting Summarizer — AI Meeting Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ── HEADER ──────────────────────────────────────────────────────────── -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Meeting Summarizer</span>
+          <span class="brand-tagline">AI-Powered Meeting Intelligence</span>
+        </div>
+      </div>
+      <div class="header-badge">
+        <span class="badge-dot"></span>
+        <span>Powered by OpenAI</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── MAIN LAYOUT ─────────────────────────────────────────────────────── -->
+  <main class="app-layout">
+
+    <!-- ── LEFT: HISTORY SIDEBAR ──────────────────────────────────────────── -->
+    <aside class="history-sidebar" id="historySidebar">
+      <div class="sidebar-header">
+        <h2 class="sidebar-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M13 3a9 9 0 0 1 0 18H7l-4 4V7c0-2.21 1.79-4 4-4h6zM11 3H7C5.34 3 4 4.34 4 6v11.17l2-2H11c3.87 0 7-3.13 7-7s-3.13-7-7-7z" fill="currentColor"/>
+          </svg>
+          History
+        </h2>
+        <span class="history-count" id="historyCount">0</span>
+      </div>
+      <div class="history-list" id="historyList">
+        <div class="history-empty" id="historyEmpty">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20 6h-8l-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z" fill="currentColor"/>
+          </svg>
+          <p>No meetings yet</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── RIGHT: MAIN CONTENT ─────────────────────────────────────────────── -->
+    <div class="main-content">
+
+      <!-- ── HERO ─────────────────────────────────────────────────────────── -->
+      <section class="hero" id="heroSection">
+        <h1 class="hero-title">Turn Meetings into Insights</h1>
+        <p class="hero-subtitle">
+          Upload your meeting recording and let AI extract the summary,<br>
+          key decisions, and action items automatically.
+        </p>
+      </section>
+
+      <!-- ── UPLOAD CARD ───────────────────────────────────────────────────── -->
+      <section class="card upload-card" id="uploadCard">
+        <div class="card-header">
+          <h2 class="card-title">Upload Meeting Recording</h2>
+          <p class="card-subtitle">Supports MP3, MP4, WAV, M4A, OGG, WEBM, FLAC, AAC · Max 25 MB</p>
+        </div>
+
+        <!-- Drop Zone -->
+        <div class="drop-zone" id="dropZone" role="button" tabindex="0"
+             aria-label="Click or drag an audio file here to upload">
+          <div class="drop-zone-icon" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+              <path d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z" fill="currentColor"/>
+            </svg>
+          </div>
+          <p class="drop-zone-label">Drag &amp; drop your audio file here</p>
+          <p class="drop-zone-sub">or click to browse</p>
+          <input type="file" id="audioInput" accept=".mp3,.mp4,.wav,.m4a,.ogg,.webm,.flac,.aac"
+                 aria-label="Select audio file" class="visually-hidden" />
+        </div>
+
+        <!-- Selected file display -->
+        <div class="file-preview" id="filePreview" hidden>
+          <div class="file-info">
+            <div class="file-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" fill="currentColor"/>
+              </svg>
+            </div>
+            <div class="file-details">
+              <span class="file-name" id="fileName">—</span>
+              <span class="file-size" id="fileSize">—</span>
+            </div>
+            <button class="btn-clear" id="clearFileBtn" aria-label="Remove selected file">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z" fill="currentColor"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Error display -->
+        <div class="upload-error" id="uploadError" hidden role="alert">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" fill="currentColor"/>
+          </svg>
+          <span id="uploadErrorText"></span>
+        </div>
+
+        <!-- Analyze button -->
+        <button class="btn-primary" id="analyzeBtn" disabled>
+          <span class="btn-label">Analyze Meeting</span>
+          <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M9.5 6.5v3h-3v2h3v3H12v-3h3v-2h-3v-3H9.5zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z" fill="currentColor"/>
+          </svg>
+        </button>
+      </section>
+
+      <!-- ── PROCESSING PIPELINE ────────────────────────────────────────────── -->
+      <section class="card processing-card" id="processingCard" hidden>
+        <h2 class="card-title">Processing</h2>
+        <div class="pipeline" id="pipeline">
+          <div class="pipeline-step" id="step-upload" data-step="upload">
+            <div class="step-indicator">
+              <div class="step-spinner" aria-hidden="true"></div>
+              <div class="step-check" aria-hidden="true">✓</div>
+            </div>
+            <div class="step-text">
+              <span class="step-label">Uploading audio</span>
+              <span class="step-desc">Sending file to server</span>
+            </div>
+          </div>
+          <div class="pipeline-connector"></div>
+          <div class="pipeline-step" id="step-transcribe" data-step="transcribe">
+            <div class="step-indicator">
+              <div class="step-spinner" aria-hidden="true"></div>
+              <div class="step-check" aria-hidden="true">✓</div>
+            </div>
+            <div class="step-text">
+              <span class="step-label">Transcribing meeting</span>
+              <span class="step-desc">OpenAI Whisper processing audio</span>
+            </div>
+          </div>
+          <div class="pipeline-connector"></div>
+          <div class="pipeline-step" id="step-analyze" data-step="analyze">
+            <div class="step-indicator">
+              <div class="step-spinner" aria-hidden="true"></div>
+              <div class="step-check" aria-hidden="true">✓</div>
+            </div>
+            <div class="step-text">
+              <span class="step-label">Analysing transcript</span>
+              <span class="step-desc">GPT-4o-mini extracting insights</span>
+            </div>
+          </div>
+          <div class="pipeline-connector"></div>
+          <div class="pipeline-step" id="step-done" data-step="done">
+            <div class="step-indicator">
+              <div class="step-spinner" aria-hidden="true"></div>
+              <div class="step-check" aria-hidden="true">✓</div>
+            </div>
+            <div class="step-text">
+              <span class="step-label">Preparing insights</span>
+              <span class="step-desc">Building your meeting report</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── RESULTS ───────────────────────────────────────────────────────── -->
+      <div id="resultsSection" hidden>
+
+        <!-- Meta bar -->
+        <div class="results-meta" id="resultsMeta">
+          <div class="meta-info">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" fill="currentColor"/>
+            </svg>
+            <span id="metaFilename">—</span>
+          </div>
+          <div class="meta-actions">
+            <button class="btn-secondary" id="copyBtn" title="Copy all insights to clipboard">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" fill="currentColor"/>
+              </svg>
+              Copy
+            </button>
+            <button class="btn-secondary" id="downloadBtn" title="Download as text file">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" fill="currentColor"/>
+              </svg>
+              Download
+            </button>
+            <button class="btn-secondary btn-new" id="newMeetingBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z" fill="currentColor"/>
+              </svg>
+              New Meeting
+            </button>
+          </div>
+        </div>
+
+        <!-- Summary -->
+        <section class="card result-card" id="summaryCard">
+          <div class="result-header">
+            <div class="result-icon summary-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" fill="currentColor"/>
+              </svg>
+            </div>
+            <h2 class="result-title">Meeting Summary</h2>
+          </div>
+          <p class="summary-text" id="summaryText"></p>
+        </section>
+
+        <!-- Key Discussion Points -->
+        <section class="card result-card" id="keyPointsCard">
+          <div class="result-header">
+            <div class="result-icon points-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z" fill="currentColor"/>
+              </svg>
+            </div>
+            <h2 class="result-title">Key Discussion Points</h2>
+          </div>
+          <ul class="points-list" id="keyPointsList"></ul>
+        </section>
+
+        <!-- Confirmed Decisions -->
+        <section class="card result-card" id="decisionsCard">
+          <div class="result-header">
+            <div class="result-icon decisions-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="currentColor"/>
+              </svg>
+            </div>
+            <h2 class="result-title">Confirmed Decisions</h2>
+            <span class="result-badge decisions-badge">Decisions only</span>
+          </div>
+          <div class="decisions-list" id="decisionsList"></div>
+          <div class="empty-state" id="decisionsEmpty" hidden>
+            <p>No confirmed decisions were recorded in this meeting.</p>
+          </div>
+        </section>
+
+        <!-- Action Items -->
+        <section class="card result-card" id="actionItemsCard">
+          <div class="result-header">
+            <div class="result-icon actions-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2zM7 8h10v2H7V8z" fill="currentColor"/>
+              </svg>
+            </div>
+            <h2 class="result-title">Action Items</h2>
+            <span class="result-badge actions-count" id="actionsCount">0</span>
+          </div>
+          <div class="action-table-wrapper">
+            <table class="action-table" id="actionTable">
+              <thead>
+                <tr>
+                  <th>Task</th>
+                  <th>Owner</th>
+                  <th>Deadline</th>
+                  <th>Priority</th>
+                </tr>
+              </thead>
+              <tbody id="actionTableBody"></tbody>
+            </table>
+          </div>
+          <div class="empty-state" id="actionsEmpty" hidden>
+            <p>No action items were identified in this meeting.</p>
+          </div>
+        </section>
+
+        <!-- Transcript (collapsible) -->
+        <section class="card result-card transcript-card" id="transcriptCard">
+          <div class="result-header transcript-toggle" id="transcriptToggle"
+               role="button" tabindex="0" aria-expanded="false"
+               aria-controls="transcriptBody">
+            <div class="result-icon transcript-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" fill="currentColor"/>
+              </svg>
+            </div>
+            <h2 class="result-title">Full Transcript</h2>
+            <div class="toggle-chevron" id="transcriptChevron" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" fill="currentColor"/>
+              </svg>
+            </div>
+          </div>
+          <div class="transcript-body" id="transcriptBody" hidden>
+            <pre class="transcript-text" id="transcriptText"></pre>
+          </div>
+        </section>
+
+      </div> <!-- /#resultsSection -->
+
+      <!-- ── PROCESSING ERROR ────────────────────────────────────────────────── -->
+      <div class="card error-card" id="errorCard" hidden role="alert">
+        <div class="error-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" fill="currentColor"/>
+          </svg>
+        </div>
+        <h3 class="error-title">Processing Failed</h3>
+        <p class="error-message" id="errorMessage"></p>
+        <button class="btn-primary" id="retryBtn">Try Again</button>
+      </div>
+
+    </div> <!-- /.main-content -->
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
